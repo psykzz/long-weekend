@@ -1,6 +1,7 @@
 import './style.css';
 import { addDays, COUNTRIES, countryCodeFromSearch, date, detectCountryCode, getBreak, holidaysForYear, today } from './holidays.js';
 import { busyDays, parseCalendar } from './calendar.js';
+import { createManagerEmail } from './email.js';
 
 const list = document.querySelector('#holiday-list');
 const status = document.querySelector('#calendar-status');
@@ -41,6 +42,37 @@ selectedCountry = countryCodeFromSearch(location.search) || savedCountry() || de
 
 function formatRange(start, end) {
   return `${formatter.format(start)} – ${formatter.format(end)}`;
+}
+
+async function copyText(text) {
+  if (navigator.clipboard?.writeText) {
+    await navigator.clipboard.writeText(text);
+    return;
+  }
+  const textarea = document.createElement('textarea');
+  textarea.value = text;
+  textarea.setAttribute('readonly', '');
+  textarea.style.position = 'fixed';
+  textarea.style.opacity = '0';
+  document.body.append(textarea);
+  textarea.select();
+  const copied = document.execCommand('copy');
+  textarea.remove();
+  if (!copied) throw new Error('Copy is not supported by this browser.');
+}
+
+async function copyManagerEmail(button, message) {
+  try {
+    await copyText(message);
+    button.classList.add('copied');
+    button.textContent = 'Email copied ✓';
+    window.setTimeout(() => {
+      button.classList.remove('copied');
+      button.innerHTML = 'Copy email to manager <span>⧉</span>';
+    }, 1800);
+  } catch {
+    button.textContent = 'Could not copy — please try again';
+  }
 }
 
 function render() {
@@ -84,8 +116,19 @@ function render() {
         <h3>${item.name}</h3><div class="holiday-date">${weekdayFormatter.format(item.holiday)} <span>·</span> ${name}</div>
         <div class="card-divider"></div>
         <div class="trip-details"><div><span class="detail-label">YOUR LONG WEEKEND</span><strong>${formatRange(trip.start, trip.end)}</strong></div><div><span class="detail-label">TAKE OFF</span><strong>${leave}</strong></div><div class="days-pill">${trip.days} days <span>✳</span></div></div>
+        <button class="copy-email" type="button" aria-label="Copy email to manager for ${item.name}">Copy email to manager <span>⧉</span></button>
         ${busy ? `<div class="availability ${conflicts ? 'has-conflict' : ''}">${conflicts ? `● &nbsp; Plans on ${conflicts} ${conflicts === 1 ? 'day' : 'days'} of this break` : '✳ &nbsp; No calendar conflicts found'}</div>` : ''}
       </div>`;
+    card.querySelector('.copy-email').addEventListener('click', (event) => {
+      const message = createManagerEmail({
+        holidayName: item.name,
+        start: trip.start,
+        end: trip.end,
+        leave: trip.leave,
+        days: trip.days,
+      });
+      copyManagerEmail(event.currentTarget, message);
+    });
     list.append(card);
   }
 }
