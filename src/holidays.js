@@ -45,6 +45,46 @@ export const COUNTRIES = [
   { code: 'NZ', name: 'New Zealand' },
 ];
 
+export const COUNTRY_TRANSLATIONS = {
+  AT: { code: 'de', name: 'German' },
+  BE: { code: 'nl', name: 'Dutch' },
+  BG: { code: 'bg', name: 'Bulgarian' },
+  HR: { code: 'hr', name: 'Croatian' },
+  CY: { code: 'el', name: 'Greek' },
+  CZ: { code: 'cs', name: 'Czech' },
+  DK: { code: 'da', name: 'Danish' },
+  EE: { code: 'et', name: 'Estonian' },
+  FI: { code: 'fi', name: 'Finnish' },
+  FR: { code: 'fr', name: 'French' },
+  DE: { code: 'de', name: 'German' },
+  GR: { code: 'el', name: 'Greek' },
+  HU: { code: 'hu', name: 'Hungarian' },
+  IT: { code: 'it', name: 'Italian' },
+  LV: { code: 'lv', name: 'Latvian' },
+  LT: { code: 'lt', name: 'Lithuanian' },
+  LU: { code: 'lb', name: 'Luxembourgish' },
+  MT: { code: 'mt', name: 'Maltese' },
+  NL: { code: 'nl', name: 'Dutch' },
+  PL: { code: 'pl', name: 'Polish' },
+  PT: { code: 'pt', name: 'Portuguese' },
+  RO: { code: 'ro', name: 'Romanian' },
+  SK: { code: 'sk', name: 'Slovak' },
+  SI: { code: 'sl', name: 'Slovenian' },
+  ES: { code: 'es', name: 'Spanish' },
+  SE: { code: 'sv', name: 'Swedish' },
+};
+
+export function translationForCountry(countryCode) {
+  return COUNTRY_TRANSLATIONS[String(countryCode).toUpperCase()] || null;
+}
+
+export function googleTranslateUrl(countryCode, pageUrl = '') {
+  const translation = translationForCountry(countryCode);
+  if (!translation) return null;
+  const target = pageUrl || (typeof location !== 'undefined' ? location.href : '');
+  return `https://translate.google.com/translate?sl=en&tl=${translation.code}&u=${encodeURIComponent(target)}`;
+}
+
 export function detectCountryCode(options = {}) {
   const hasExplicitLocale = Object.prototype.hasOwnProperty.call(options, 'language')
     || Object.prototype.hasOwnProperty.call(options, 'locale')
