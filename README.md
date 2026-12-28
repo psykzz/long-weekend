@@ -1,6 +1,6 @@
 # Long Weekend
 
-A small, static guide to upcoming Irish public holidays and the time off that can turn them into a longer break.
+A small, static guide to upcoming public holidays and the time off that can turn them into a longer break. It detects a likely country from your browser locale/timezone, defaults to Ireland, and lets you choose another supported country.
 
 ```sh
 npm install

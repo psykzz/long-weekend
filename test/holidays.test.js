@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { date, getBreak, holidaysForYear } from '../src/holidays.js';
+import { COUNTRIES, date, detectCountryCode, getBreak, holidaysForYear } from '../src/holidays.js';
 
 const iso = (value) => value.toISOString().slice(0, 10);
 
@@ -34,4 +34,21 @@ test('chooses a clearer alternative and avoids leave days in the past', () => {
   assert.deepEqual(clearer.leave.map(iso), ['2026-05-05']);
   const late = getBreak(holiday, [], null, date(2026, 5, 2));
   assert.deepEqual(late.leave.map(iso), ['2026-05-05']);
+});
+
+test('supports country-specific public holidays', () => {
+  const unitedStates = holidaysForYear(2026, 'US');
+  assert.equal(unitedStates.find(({ name }) => name === 'Independence Day').holiday.getUTCDate(), 3);
+  assert.ok(unitedStates.some(({ name }) => name === 'Thanksgiving'));
+  const unitedKingdom = holidaysForYear(2026, 'GB');
+  assert.ok(unitedKingdom.some(({ name }) => name === 'Spring Bank Holiday'));
+  assert.equal(iso(unitedKingdom.find(({ name }) => name === 'Spring Bank Holiday').holiday), '2026-05-25');
+});
+
+test('detects countries from locale or timezone and otherwise defaults to Ireland', () => {
+  assert.equal(detectCountryCode({ language: 'en-US' }), 'US');
+  assert.equal(detectCountryCode({ locale: 'de-DE' }), 'DE');
+  assert.equal(detectCountryCode({ timeZone: 'Australia/Sydney' }), 'AU');
+  assert.equal(detectCountryCode({ language: 'xx-YY' }), 'IE');
+  assert.ok(COUNTRIES.some(({ code }) => code === 'IE'));
 });
