@@ -1,1 +1,14 @@
-# long-weekend
+# Long Weekend
+
+A small, static guide to upcoming Irish public holidays and the time off that can turn them into a longer break.
+
+```sh
+npm install
+npm run dev
+```
+
+Run `npm test` for the date and calendar checks and `npm run build` to generate the static site in `dist/`. Deploy the contents of `dist/` to a static host.
+
+Add an iCalendar (`.ics` or `.ical`) file using the calendar panel, drop it anywhere on the page, or paste a calendar URL anywhere on the page. A `webcal://` URL is requested over HTTPS. Calendar URLs must allow cross-origin browser requests; if a provider blocks them, download the file instead. Calendar contents are processed in the browser and are not saved or sent to an application server. Removing or refreshing the page clears the calendar.
+
+The calendar overlay checks days with events across each suggested break, including recurring and all-day events, and prefers a less busy alternative where one is available. It is a planning aid, not a guarantee of availability. Timed events are shown in the browser's local time zone; calendars should include timezone definitions for named time zones. Public-holiday dates use the usual Irish observed bank-holiday dates, which can differ from an individual's statutory entitlement.
