@@ -1,5 +1,5 @@
 import './style.css';
-import { addDays, COUNTRIES, countryCodeFromSearch, date, detectCountryCode, getBreak, holidaysForYear, today } from './holidays.js';
+import { addDays, COUNTRIES, countryCodeFromSearch, date, detectCountryCode, getBreak, googleTranslateUrl, holidaysForYear, today, translationForCountry } from './holidays.js';
 import { busyDays, parseCalendar } from './calendar.js';
 
 const list = document.querySelector('#holiday-list');
@@ -11,6 +11,7 @@ const overlay = document.querySelector('#drop-overlay');
 const countrySelect = document.querySelector('#country-select');
 const countryLocation = document.querySelector('#country-location');
 const countryFooter = document.querySelector('#country-footer');
+const translatePage = document.querySelector('#translate-page');
 const holidayDescription = document.querySelector('#holiday-description');
 const formatter = new Intl.DateTimeFormat('en-IE', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 const weekdayFormatter = new Intl.DateTimeFormat('en-IE', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
@@ -26,6 +27,20 @@ function countryName(code) {
   return COUNTRIES.find((country) => country.code === code)?.name || 'Ireland';
 }
 
+function updateTranslationOffer(code) {
+  if (!translatePage) return;
+  const translation = translationForCountry(code);
+  if (!translation) {
+    translatePage.hidden = true;
+    translatePage.removeAttribute('href');
+    return;
+  }
+  translatePage.hidden = false;
+  translatePage.href = googleTranslateUrl(code, location.href);
+  translatePage.textContent = `Translate to ${translation.name} ↗`;
+  translatePage.setAttribute('aria-label', `Translate this page to ${translation.name}`);
+}
+
 function savedCountry() {
   try {
     const saved = localStorage.getItem('long-weekend-country');
@@ -38,6 +53,7 @@ selectedCountry = countryCodeFromSearch(location.search) || savedCountry() || de
   language: navigator.language,
   languages: navigator.languages,
 });
+updateTranslationOffer(selectedCountry);
 
 function formatRange(start, end) {
   return `${formatter.format(start)} – ${formatter.format(end)}`;
@@ -163,6 +179,7 @@ countrySelect.addEventListener('change', () => {
   loadMore();
   loadMore();
   document.documentElement.dataset.country = selectedCountry;
+  updateTranslationOffer(selectedCountry);
 });
 
 document.querySelector('#load-more').addEventListener('click', loadMore);

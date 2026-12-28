@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { COUNTRIES, countryCodeFromSearch, date, detectCountryCode, getBreak, holidaysForYear } from '../src/holidays.js';
+import { COUNTRIES, countryCodeFromSearch, date, detectCountryCode, getBreak, googleTranslateUrl, holidaysForYear, translationForCountry } from '../src/holidays.js';
 
 const iso = (value) => value.toISOString().slice(0, 10);
 
@@ -63,6 +63,18 @@ test('reads a supported country override from the URL', () => {
   assert.equal(countryCodeFromSearch('?country=estonia'), 'EE');
   assert.equal(countryCodeFromSearch('?country=XX'), null);
   assert.equal(countryCodeFromSearch(''), null);
+});
+
+test('offers Google Translate only for countries with a non-English page language', () => {
+  assert.equal(translationForCountry('EE')?.code, 'et');
+  assert.equal(translationForCountry('DE')?.name, 'German');
+  assert.equal(translationForCountry('IE'), null);
+  assert.equal(translationForCountry('US'), null);
+  assert.equal(
+    googleTranslateUrl('FR', 'https://example.com/?country=FR'),
+    'https://translate.google.com/translate?sl=en&tl=fr&u=https%3A%2F%2Fexample.com%2F%3Fcountry%3DFR'
+  );
+  assert.equal(googleTranslateUrl('US', 'https://example.com'), null);
 });
 
 test('includes every EU member country', () => {
