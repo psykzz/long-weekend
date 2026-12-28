@@ -1,0 +1,58 @@
+:root{font-family:"DM Sans",sans-serif;color:#203a2b;background:#f7f7f0;font-synthesis:none;scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+button{cursor:pointer}
+.wrap{width:min(1200px,calc(100% - 80px));margin:auto}
+.site-header{height:88px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:23px;letter-spacing:-1.4px;font-weight:700;white-space:nowrap}
+.brand span:not(.brand-mark):not(.brand-dot){font-weight:400}
+.brand-mark{font-size:27px;color:#ed875e;margin-right:5px;vertical-align:-2px}
+.brand-dot{color:#ed875e}
+.header-right{display:flex;align-items:center;gap:40px}
+.location,.eyebrow,.aside-label,.card-label,.detail-label,.year-heading small,.footer>span{font-size:10px;font-weight:700;letter-spacing:1.5px}
+.location{color:#6e7c6e}.location span{font-size:8px;color:#ee8b63;margin-right:5px}
+.header-link{font-size:13px;font-weight:700}.header-link span{margin-left:8px;color:#df855f}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;min-height:492px;padding-top:32px;padding-bottom:62px;gap:45px}
+.hero-copy{align-self:center;padding:15px 0}
+.eyebrow{color:#687c6b;display:flex;align-items:center;gap:8px}.spark{font-size:17px;color:#e98960}
+h1,h2,h3,p{margin:0}
+h1,h2,.calendar-card h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;letter-spacing:-2.7px}
+h1{font-size:clamp(54px,5.6vw,78px);line-height:1.04;margin:20px 0 20px}
+em{font-weight:400;color:#d97d59}
+.hero-copy>p{max-width:390px;color:#6b796e;font-size:15px;line-height:1.8}
+.button{display:inline-flex;align-items:center;justify-content:space-between;gap:30px;border-radius:4px;padding:17px 19px;font-size:12px;font-weight:700}
+.button-dark{background:#264b36;color:white;margin-top:27px}.button-dark span{font-size:17px;color:#f1aa7e}
+.hero-note{font-size:11px;color:#8b998c;margin-top:22px}.hero-note span{color:#dc936c;margin-right:5px}
+.hero-art{position:relative;overflow:hidden;border-radius:7px;min-height:400px;background:#d6e5cf}
+.sun{position:absolute;width:135px;height:135px;border-radius:50%;background:#efac76;right:80px;top:52px}
+.cloud{position:absolute;height:8px;width:65px;background:#f7f7e9;border-radius:100px;opacity:.85}
+.cloud:before{content:"";position:absolute;background:inherit;width:28px;height:18px;border-radius:50%;left:14px;bottom:2px}
+.cloud-one{right:25px;top:67px}.cloud-two{left:58%;top:150px;transform:scale(.7)}
+.art-caption{position:absolute;z-index:3;top:52px;left:45px;display:flex;flex-direction:column;gap:18px}.art-caption>span{font-size:9px;letter-spacing:2px;font-weight:700}.art-caption strong{font:400 40px/1.05 "DM Serif Display",Georgia,serif;letter-spacing:-1px}.art-caption strong em{color:#d97d59}
+.hill{position:absolute;width:150%;height:65%;border-radius:50% 50% 0 0}.hill-back{background:#a7c39e;left:-32%;bottom:-27%;transform:rotate(-13deg)}.hill-front{background:#5b8765;right:-44%;bottom:-30%;transform:rotate(15deg)}
+.art-flower{position:absolute;z-index:4;color:#f5e1b5;font-size:46px}.flower-one{bottom:42px;left:18%}.flower-two{bottom:80px;right:20%;font-size:27px}
+.art-stamp{position:absolute;z-index:4;right:30px;bottom:26px;width:68px;height:68px;border:1px solid #e8eee0;border-radius:50%;display:grid;place-content:center;text-align:center;color:#fff;font-size:9px;font-weight:700;line-height:1.3;letter-spacing:1px;transform:rotate(12deg)}.art-stamp span{font-size:13px}
+.ticker{background:#284e38;color:#eef2e5;overflow:hidden;padding:15px 0;white-space:nowrap;text-align:center}.ticker div{font-size:10px;font-weight:700;letter-spacing:1.8px}.ticker span{color:#e9a47c;margin:0 28px}
+.content{padding-top:90px;padding-bottom:100px}.section-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:45px}
+h2{font-size:clamp(38px,4vw,53px);line-height:1.1;margin:15px 0 12px}.section-heading p{font-size:14px;color:#7a887b;line-height:1.6}
+.heading-badge{border:1px solid #d5ded2;border-radius:50%;width:108px;height:108px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:8px;line-height:1.7;letter-spacing:1px;color:#68806a;transform:rotate(10deg)}.heading-badge strong{font-size:11px}.heading-badge span{color:#dc8b67;font-size:16px}
+.content-grid{display:grid;grid-template-columns:minmax(0,1fr) 315px;gap:35px;align-items:start}
+.year-heading{display:flex;align-items:center;gap:15px;margin:6px 0 16px}.year-heading>span{font:400 24px "DM Serif Display",Georgia,serif}.year-heading>div{height:1px;background:#dce4d9;flex:1}.year-heading small{font-size:9px;color:#9aa99a}
+.holiday-card{display:flex;gap:22px;background:#fff;border:1px solid #e7ece4;border-radius:6px;padding:24px;margin-bottom:15px;box-shadow:0 4px 18px #34573b08}
+.date-tile{background:#f1f5ed;border-radius:4px;width:78px;height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;text-transform:uppercase}.date-tile span{font-size:10px;letter-spacing:1.4px;color:#789078;font-weight:700}.date-tile strong{font:400 35px/1.05 "DM Serif Display",Georgia,serif}.date-tile small{font-size:9px;color:#95a494}
+.card-main{min-width:0;flex:1}.card-top{display:flex;justify-content:space-between;align-items:center}.card-label{font-size:9px;color:#dc8b67}.card-arrow{color:#afbdad;font-size:19px}.card-main h3{font:400 26px/1.15 "DM Serif Display",Georgia,serif;letter-spacing:-.4px;margin:4px 0 7px}.holiday-date{font-size:12px;color:#92a092}.holiday-date span{padding:0 5px;color:#d2ddd0}.card-divider{height:1px;background:#edf1eb;margin:20px 0}
+.trip-details{display:flex;gap:25px;align-items:end;justify-content:space-between}.trip-details>div:not(.days-pill){display:flex;flex-direction:column;gap:7px}.detail-label{font-size:9px;color:#9baa9b}.trip-details strong{font-size:12px;font-weight:700}.days-pill{white-space:nowrap;background:#f5efe5;color:#8a7658;border-radius:30px;padding:8px 11px;font-size:10px;font-weight:700}.days-pill span{color:#db9069;margin-left:4px}
+.availability{margin-top:18px;padding:9px 11px;background:#edf6eb;color:#547c57;border-radius:4px;font-size:11px;font-weight:600}.availability.has-conflict{background:#fbf0e5;color:#a26947}
+.load-more{width:100%;margin-top:10px;padding:15px;border:1px solid #dbe5d9;color:#49694f;border-radius:4px;background:transparent;font-size:12px;font-weight:700}.load-more span{margin-left:12px}
+.calendar-card{background:#e8f0e4;padding:27px;border-radius:6px}.calendar-icon{width:40px;height:40px;background:#d4e4d0;border-radius:50%;display:grid;place-items:center;color:#6e9771;font-size:24px;margin-bottom:23px}.aside-label{font-size:9px;color:#78957b}.calendar-card h3{font-size:30px;line-height:1.1;letter-spacing:-.8px;margin:12px 0}.calendar-card>p{color:#738879;font-size:12px;line-height:1.7}
+.upload{margin-top:22px;border:1px dashed #aec6ad;border-radius:4px;background:#f6faf3;display:flex;flex-direction:column;align-items:center;gap:6px;padding:17px 8px;cursor:pointer}.upload>span{font-size:21px;color:#6a9671}.upload strong{font-size:11px}.upload small{font-size:10px;color:#92a393}
+.or{display:flex;align-items:center;gap:10px;margin:20px 0;color:#9bada0;font-size:9px;font-weight:700;letter-spacing:1px}.or span{height:1px;background:#cadbca;flex:1}
+.url-input{display:flex;background:#fff;border:1px solid #dbe8da;border-radius:4px;overflow:hidden}.url-input input{width:100%;min-width:0;padding:12px;border:0;outline-color:#719777;font-size:11px}.url-input input::placeholder{color:#adb9ad}.url-input button{border:0;background:#fff;padding:0 12px;color:#6b8d70;font-size:18px}.calendar-card .privacy{font-size:10px;margin-top:16px;color:#92a495}.privacy span{color:#d9946d}.calendar-status{font-size:11px;line-height:1.5;margin-top:12px;overflow-wrap:anywhere}.calendar-status:empty{display:none}.remove-calendar{padding:0;border:0;background:transparent;color:#68846c;text-decoration:underline;font-size:11px;margin-top:10px}
+.aside-note{display:flex;gap:12px;margin:24px 8px;color:#91a193}.aside-note>span{font-size:23px;color:#e1a17f}.aside-note p{font-size:11px;line-height:1.7}.aside-note strong{color:#728774}
+.footer{border-top:1px solid #e0e8dd;display:flex;align-items:center;justify-content:space-between;padding-top:30px;padding-bottom:35px}.footer .brand{font-size:18px}.footer p,.footer>span{font-size:10px;color:#9cab9d}.footer p span{color:#e29472}.footer>span{letter-spacing:1px}
+.drop-overlay{position:fixed;inset:0;z-index:10;background:#244a37dd;padding:30px;pointer-events:none}.drop-overlay:not([hidden]){display:grid;place-items:center}.drop-overlay div{border:2px dashed #e2edda;width:100%;height:100%;display:grid;place-content:center;text-align:center;color:white;font:40px "DM Serif Display",Georgia,serif}.drop-overlay span{color:#f2a87f;text-align:center}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:850px){.wrap{width:min(100% - 40px,680px)}.hero{gap:25px}.hero-art{min-height:350px}.art-caption{left:25px}.art-caption strong{font-size:32px}.content-grid{grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:1fr 1fr;gap:20px}.aside-note{align-self:center}.heading-badge{display:none}}
+@media(max-width:600px){.site-header{height:70px}.brand{font-size:20px}.header-right{gap:0}.location{display:none}.header-link{font-size:12px}.hero{grid-template-columns:1fr;padding-top:15px;padding-bottom:35px;gap:25px}.hero-copy{padding:0}h1{font-size:54px}.hero-art{min-height:300px}.ticker{text-align:left}.content{padding-top:60px;padding-bottom:65px}.section-heading{margin-bottom:30px}h2{font-size:38px;letter-spacing:-1.6px}.year-heading small{display:none}.holiday-card{gap:14px;padding:17px}.date-tile{width:58px;height:72px}.date-tile strong{font-size:29px}.card-main h3{font-size:23px}.trip-details{flex-wrap:wrap;gap:16px}.days-pill{margin-left:auto}.sidebar{grid-template-columns:1fr}.aside-note{margin-top:0}.footer{gap:15px;flex-wrap:wrap}.footer>span{display:none}}

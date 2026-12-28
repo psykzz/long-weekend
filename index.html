@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f4ed" />
+    <meta name="description" content="Make the most of Ireland's public holidays and find your next long weekend." />
+    <title>Long Weekend — Make room for a little more life</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="site-header wrap">
+        <a class="brand" href="#" aria-label="Long Weekend home"><span class="brand-mark">✳</span> long<span>weekend</span><span class="brand-dot">.</span></a>
+        <div class="header-right"><span class="location"><span>●</span> MADE FOR IRELAND</span><a class="header-link" href="#calendar">Your calendar <span>↗</span></a></div>
+      </header>
+
+      <main>
+        <section class="hero wrap">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="spark">✳</span> A LITTLE MORE TIME FOR YOU</div>
+            <h1>Make room for<br /><em>the good stuff.</em></h1>
+            <p>More lie-ins. More adventures. More time well spent. Your next long weekend is closer than you think.</p>
+            <a class="button button-dark" href="#weekends">Explore upcoming weekends <span>↘</span></a>
+            <div class="hero-note"><span>✦</span> A little planning goes a long way.</div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="sun"></div><div class="cloud cloud-one"></div><div class="cloud cloud-two"></div>
+            <div class="art-caption"><span>OUT OF OFFICE</span><strong>On to<br /><em>better things.</em></strong><span>✳ &nbsp; TAKE THE LONG WAY HOME</span></div>
+            <div class="hill hill-back"></div><div class="hill hill-front"></div>
+            <div class="art-flower flower-one">✳</div><div class="art-flower flower-two">✳</div>
+            <div class="art-stamp">MORE<br />LIFE <span>↗</span></div>
+          </div>
+        </section>
+
+        <div class="ticker" aria-hidden="true"><div>LESS COUNTING DOWN <span>✳</span> MORE GETTING OUT <span>✳</span> MAKE TIME FOR YOU <span>✳</span> LESS COUNTING DOWN <span>✳</span> MORE GETTING OUT <span>✳</span> MAKE TIME FOR YOU <span>✳</span></div></div>
+
+        <section class="content wrap" id="weekends">
+          <div class="section-heading">
+            <div><div class="eyebrow"><span class="spark">✳</span> GOOD DAYS AHEAD</div><h2>Your next <em>long weekends.</em></h2><p>Irish public holidays, with a little extra time off already figured out.</p></div>
+            <div class="heading-badge">A LITTLE<br /><strong>TIME OFF</strong><br />GOES A LONG WAY <span>✳</span></div>
+          </div>
+          <div class="content-grid">
+            <div><div id="holiday-list" class="holiday-list" aria-live="polite"></div><div id="load-more-trigger"></div><button id="load-more" class="load-more" type="button">Show more weekends <span>↓</span></button></div>
+            <aside class="sidebar" id="calendar">
+              <div class="calendar-card">
+                <div class="calendar-icon">✳</div>
+                <div class="aside-label">MAKE IT PERSONAL</div>
+                <h3>A little look at<br /><em>your calendar.</em></h3>
+                <p>Add your calendar to see which long weekends fit around your plans.</p>
+                <label class="upload" for="calendar-file"><span>↥</span><strong>Choose a calendar file</strong><small>or drop an .ics file anywhere</small></label>
+                <input id="calendar-file" type="file" accept=".ics,.ical,text/calendar" hidden />
+                <div class="or"><span></span> OR ADD A LINK <span></span></div>
+                <form id="calendar-form"><label class="sr-only" for="calendar-url">Calendar URL</label><div class="url-input"><input id="calendar-url" type="url" placeholder="Paste an iCal or webcal URL" required /><button type="submit" aria-label="Add calendar URL">↗</button></div></form>
+                <p class="privacy"><span>✦</span> Your calendar stays in your browser. Calendar links need to allow cross-origin access.</p>
+                <div id="calendar-status" class="calendar-status" role="status" aria-live="polite"></div>
+                <button id="remove-calendar" class="remove-calendar" type="button" hidden>Remove calendar ×</button>
+              </div>
+              <div class="aside-note"><span>✺</span><p><strong>A note from us</strong><br />You don't need a big plan to make the most of a long weekend. Just a little time to call your own.</p></div>
+            </aside>
+          </div>
+        </section>
+      </main>
+      <footer class="footer wrap"><a class="brand" href="#">✳ long<span>weekend</span><span class="brand-dot">.</span></a><p>Made for making the most of it. <span>✳</span></p><span>IRELAND, WITH LOVE ♡</span></footer>
+      <div id="drop-overlay" class="drop-overlay" hidden><div>Drop your calendar here <span>↘</span></div></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
