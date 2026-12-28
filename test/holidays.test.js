@@ -1,8 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { COUNTRIES, countryCodeFromSearch, date, detectCountryCode, getBreak, googleTranslateUrl, holidaysForYear, translationForCountry } from '../src/holidays.js';
 
 const iso = (value) => value.toISOString().slice(0, 10);
+
+test('uses generic SEO text before a country is detected', () => {
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
+  assert.equal(description, 'Make the most of public holidays and find your next long weekend.');
+  assert.doesNotMatch(description, /Ireland/i);
+});
 
 test('calculates Irish public holidays', () => {
   const holidays = Object.fromEntries(holidaysForYear(2022).map(({ name, holiday }) => [name, iso(holiday)]));
