@@ -9,7 +9,6 @@ const urlInput = document.querySelector('#calendar-url');
 const fileInput = document.querySelector('#calendar-file');
 const overlay = document.querySelector('#drop-overlay');
 const countrySelect = document.querySelector('#country-select');
-const countryLocation = document.querySelector('#country-location');
 const countryFooter = document.querySelector('#country-footer');
 const holidayDescription = document.querySelector('#holiday-description');
 const formatter = new Intl.DateTimeFormat('en-IE', { day: 'numeric', month: 'short', timeZone: 'UTC' });
@@ -50,7 +49,6 @@ function render() {
   for (let year = firstYear; year <= lastYear; year++) holidays.push(...holidaysForYear(year, selectedCountry));
   const allDates = [...holidaysForYear(firstYear - 1, selectedCountry), ...holidays, ...holidaysForYear(lastYear + 1, selectedCountry)].map((item) => item.holiday);
   const name = countryName(selectedCountry);
-  countryLocation.textContent = `MADE FOR ${name.toUpperCase()}`;
   countryFooter.textContent = `${name.toUpperCase()}, WITH LOVE ♡`;
   holidayDescription.textContent = `${name} public holidays, with a little extra time off already figured out.`;
   let busy = null;
@@ -159,6 +157,9 @@ document.documentElement.dataset.country = selectedCountry;
 countrySelect.addEventListener('change', () => {
   selectedCountry = countrySelect.value;
   try { localStorage.setItem('long-weekend-country', selectedCountry); } catch {}
+  const url = new URL(location.href);
+  url.searchParams.set('country', selectedCountry);
+  history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
   lastYear = today().getUTCFullYear() - 1;
   loadMore();
   loadMore();
