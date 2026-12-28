@@ -1,5 +1,5 @@
 import './style.css';
-import { addDays, COUNTRIES, date, detectCountryCode, getBreak, holidaysForYear, today } from './holidays.js';
+import { addDays, COUNTRIES, countryCodeFromSearch, date, detectCountryCode, getBreak, holidaysForYear, today } from './holidays.js';
 import { busyDays, parseCalendar } from './calendar.js';
 
 const list = document.querySelector('#holiday-list');
@@ -34,7 +34,7 @@ function savedCountry() {
   return null;
 }
 
-selectedCountry = savedCountry() || detectCountryCode({
+selectedCountry = countryCodeFromSearch(location.search) || savedCountry() || detectCountryCode({
   language: navigator.language,
   languages: navigator.languages,
 });
@@ -155,6 +155,7 @@ COUNTRIES.forEach((country) => {
   countrySelect.append(option);
 });
 countrySelect.value = selectedCountry;
+document.documentElement.dataset.country = selectedCountry;
 countrySelect.addEventListener('change', () => {
   selectedCountry = countrySelect.value;
   try { localStorage.setItem('long-weekend-country', selectedCountry); } catch {}

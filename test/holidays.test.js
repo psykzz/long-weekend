@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { COUNTRIES, date, detectCountryCode, getBreak, holidaysForYear } from '../src/holidays.js';
+import { COUNTRIES, countryCodeFromSearch, date, detectCountryCode, getBreak, holidaysForYear } from '../src/holidays.js';
 
 const iso = (value) => value.toISOString().slice(0, 10);
 
@@ -56,6 +56,13 @@ test('detects countries from locale or timezone and otherwise defaults to Irelan
   assert.equal(detectCountryCode({ timeZone: 'Europe/Tallinn' }), 'EE');
   assert.equal(detectCountryCode({ language: 'xx-YY' }), 'IE');
   assert.ok(COUNTRIES.some(({ code }) => code === 'IE'));
+});
+
+test('reads a supported country override from the URL', () => {
+  assert.equal(countryCodeFromSearch('?country=EE'), 'EE');
+  assert.equal(countryCodeFromSearch('?country=estonia'), 'EE');
+  assert.equal(countryCodeFromSearch('?country=XX'), null);
+  assert.equal(countryCodeFromSearch(''), null);
 });
 
 test('includes every EU member country', () => {
