@@ -1,6 +1,6 @@
 # Long Weekend
 
-A small, static guide to upcoming public holidays and the time off that can turn them into a longer break. It detects a likely country from your browser locale/timezone, defaults to Ireland, and lets you choose another supported country.
+A small, static guide to upcoming public holidays and the time off that can turn them into a longer break. It uses the `date-holidays` package for public-holiday data, supports all 27 EU countries plus several existing countries, detects a likely country from your browser locale/timezone, defaults to Ireland, and lets you choose another supported country.
 
 ```sh
 npm install

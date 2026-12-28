@@ -10,6 +10,7 @@ const fileInput = document.querySelector('#calendar-file');
 const overlay = document.querySelector('#drop-overlay');
 const countrySelect = document.querySelector('#country-select');
 const countryLocation = document.querySelector('#country-location');
+const countryFooter = document.querySelector('#country-footer');
 const holidayDescription = document.querySelector('#holiday-description');
 const formatter = new Intl.DateTimeFormat('en-IE', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 const weekdayFormatter = new Intl.DateTimeFormat('en-IE', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
@@ -50,6 +51,7 @@ function render() {
   const allDates = [...holidaysForYear(firstYear - 1, selectedCountry), ...holidays, ...holidaysForYear(lastYear + 1, selectedCountry)].map((item) => item.holiday);
   const name = countryName(selectedCountry);
   countryLocation.textContent = `MADE FOR ${name.toUpperCase()}`;
+  countryFooter.textContent = `${name.toUpperCase()}, WITH LOVE ♡`;
   holidayDescription.textContent = `${name} public holidays, with a little extra time off already figured out.`;
   let busy = null;
   if (calendar) {
