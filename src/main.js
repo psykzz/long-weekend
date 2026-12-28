@@ -110,7 +110,7 @@ async function useUrl(value) {
   }
   status.textContent = 'Loading your calendar…';
   try {
-    const response = await fetch(url);
+    const response = await fetch(url, { credentials: 'omit', referrerPolicy: 'no-referrer' });
     if (!response.ok) throw new Error();
     const length = Number(response.headers.get('content-length'));
     if (length > 5 * 1024 * 1024) throw new Error();
@@ -129,6 +129,7 @@ if ('IntersectionObserver' in window) {
   }, { rootMargin: '400px' });
   observer.observe(document.querySelector('#load-more-trigger'));
 }
+document.querySelector('#choose-calendar').addEventListener('click', () => fileInput.click());
 fileInput.addEventListener('change', () => { if (fileInput.files[0]) useFile(fileInput.files[0]); fileInput.value = ''; });
 document.querySelector('#calendar-form').addEventListener('submit', (event) => { event.preventDefault(); useUrl(urlInput.value.trim()); });
 removeButton.addEventListener('click', () => { requestId++; calendar = null; calendarName = ''; status.textContent = ''; urlInput.value = ''; removeButton.hidden = true; render(); });
