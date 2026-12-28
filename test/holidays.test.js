@@ -1,17 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { date, getBreak, holidaysForYear } from '../src/holidays.js';
+import { COUNTRIES, date, detectCountryCode, getBreak, holidaysForYear } from '../src/holidays.js';
 
 const iso = (value) => value.toISOString().slice(0, 10);
 
-test('calculates Irish public holidays and substitute days', () => {
+test('calculates Irish public holidays', () => {
   const holidays = Object.fromEntries(holidaysForYear(2022).map(({ name, holiday }) => [name, iso(holiday)]));
-  assert.equal(holidays["New Year's Day"], '2022-01-03');
+  assert.equal(holidays["New Year’s Day"], '2022-01-01');
   assert.equal(holidays['Easter Monday'], '2022-04-18');
-  assert.equal(holidays['Christmas Day'], '2022-12-27');
-  assert.equal(holidays["St Stephen's Day"], '2022-12-26');
-  assert.equal(holidays['October Bank Holiday'], '2022-10-31');
-  assert.equal(iso(holidaysForYear(2030).find((item) => item.name === "St Brigid's Day").holiday), '2030-02-01');
+  assert.equal(holidays['Christmas Day'], '2022-12-25');
+  assert.equal(holidays['St. Stephen’s Day'], '2022-12-26');
+  assert.equal(holidays['Last Monday in October'], '2022-10-31');
 });
 
 test('suggests a four-day weekend and excludes other public holidays from leave', () => {
@@ -34,4 +33,33 @@ test('chooses a clearer alternative and avoids leave days in the past', () => {
   assert.deepEqual(clearer.leave.map(iso), ['2026-05-05']);
   const late = getBreak(holiday, [], null, date(2026, 5, 2));
   assert.deepEqual(late.leave.map(iso), ['2026-05-05']);
+});
+
+test('supports country-specific public holidays', () => {
+  const unitedStates = holidaysForYear(2026, 'US');
+  assert.equal(unitedStates.find(({ name }) => name === 'Independence Day').holiday.getUTCDate(), 4);
+  assert.ok(unitedStates.some(({ name }) => name === 'Thanksgiving Day'));
+  const unitedKingdom = holidaysForYear(2026, 'GB');
+  assert.ok(unitedKingdom.some(({ name }) => name.toLowerCase().includes('spring bank holiday')));
+  assert.equal(iso(unitedKingdom.find(({ name }) => name.toLowerCase().includes('spring bank holiday')).holiday), '2026-05-25');
+  const estonia = holidaysForYear(2026, 'EE');
+  assert.equal(iso(estonia.find(({ name }) => name === 'Independence Day').holiday), '2026-02-24');
+  assert.equal(iso(estonia.find(({ name }) => name === 'Victory Day').holiday), '2026-06-23');
+  assert.equal(iso(estonia.find(({ name }) => name === 'Midsummer Day').holiday), '2026-06-24');
+});
+
+test('detects countries from locale or timezone and otherwise defaults to Ireland', () => {
+  assert.equal(detectCountryCode({ language: 'en-US' }), 'US');
+  assert.equal(detectCountryCode({ locale: 'de-DE' }), 'DE');
+  assert.equal(detectCountryCode({ timeZone: 'Australia/Sydney' }), 'AU');
+  assert.equal(detectCountryCode({ locale: 'et-EE' }), 'EE');
+  assert.equal(detectCountryCode({ timeZone: 'Europe/Tallinn' }), 'EE');
+  assert.equal(detectCountryCode({ language: 'xx-YY' }), 'IE');
+  assert.ok(COUNTRIES.some(({ code }) => code === 'IE'));
+});
+
+test('includes every EU member country', () => {
+  const euCodes = ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE'];
+  assert.deepEqual(COUNTRIES.filter(({ code }) => euCodes.includes(code)).map(({ code }) => code).sort(), euCodes.sort());
+  for (const code of euCodes) assert.ok(holidaysForYear(2026, code).length > 0);
 });

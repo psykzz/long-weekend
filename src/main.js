@@ -1,5 +1,5 @@
 import './style.css';
-import { addDays, date, getBreak, holidaysForYear, today } from './holidays.js';
+import { addDays, COUNTRIES, date, detectCountryCode, getBreak, holidaysForYear, today } from './holidays.js';
 import { busyDays, parseCalendar } from './calendar.js';
 
 const list = document.querySelector('#holiday-list');
@@ -8,6 +8,10 @@ const removeButton = document.querySelector('#remove-calendar');
 const urlInput = document.querySelector('#calendar-url');
 const fileInput = document.querySelector('#calendar-file');
 const overlay = document.querySelector('#drop-overlay');
+const countrySelect = document.querySelector('#country-select');
+const countryLocation = document.querySelector('#country-location');
+const countryFooter = document.querySelector('#country-footer');
+const holidayDescription = document.querySelector('#holiday-description');
 const formatter = new Intl.DateTimeFormat('en-IE', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 const weekdayFormatter = new Intl.DateTimeFormat('en-IE', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
 const monthFormatter = new Intl.DateTimeFormat('en-IE', { month: 'short', timeZone: 'UTC' });
@@ -16,6 +20,24 @@ let calendar = null;
 let calendarName = '';
 let requestId = 0;
 let dragDepth = 0;
+let selectedCountry = 'IE';
+
+function countryName(code) {
+  return COUNTRIES.find((country) => country.code === code)?.name || 'Ireland';
+}
+
+function savedCountry() {
+  try {
+    const saved = localStorage.getItem('long-weekend-country');
+    if (COUNTRIES.some((country) => country.code === saved)) return saved;
+  } catch {}
+  return null;
+}
+
+selectedCountry = savedCountry() || detectCountryCode({
+  language: navigator.language,
+  languages: navigator.languages,
+});
 
 function formatRange(start, end) {
   return `${formatter.format(start)} – ${formatter.format(end)}`;
@@ -25,8 +47,12 @@ function render() {
   const current = today();
   const firstYear = current.getUTCFullYear();
   const holidays = [];
-  for (let year = firstYear; year <= lastYear; year++) holidays.push(...holidaysForYear(year));
-  const allDates = [...holidaysForYear(firstYear - 1), ...holidays, ...holidaysForYear(lastYear + 1)].map((item) => item.holiday);
+  for (let year = firstYear; year <= lastYear; year++) holidays.push(...holidaysForYear(year, selectedCountry));
+  const allDates = [...holidaysForYear(firstYear - 1, selectedCountry), ...holidays, ...holidaysForYear(lastYear + 1, selectedCountry)].map((item) => item.holiday);
+  const name = countryName(selectedCountry);
+  countryLocation.textContent = `MADE FOR ${name.toUpperCase()}`;
+  countryFooter.textContent = `${name.toUpperCase()}, WITH LOVE ♡`;
+  holidayDescription.textContent = `${name} public holidays, with a little extra time off already figured out.`;
   let busy = null;
   if (calendar) {
     try {
@@ -55,7 +81,7 @@ function render() {
     card.innerHTML = `
       <div class="date-tile"><span>${monthFormatter.format(item.holiday)}</span><strong>${item.holiday.getUTCDate()}</strong><small>${year}</small></div>
       <div class="card-main"><div class="card-top"><span class="card-label">PUBLIC HOLIDAY</span><span class="card-arrow">↗</span></div>
-        <h3>${item.name}</h3><div class="holiday-date">${weekdayFormatter.format(item.holiday)} <span>·</span> Ireland</div>
+        <h3>${item.name}</h3><div class="holiday-date">${weekdayFormatter.format(item.holiday)} <span>·</span> ${name}</div>
         <div class="card-divider"></div>
         <div class="trip-details"><div><span class="detail-label">YOUR LONG WEEKEND</span><strong>${formatRange(trip.start, trip.end)}</strong></div><div><span class="detail-label">TAKE OFF</span><strong>${leave}</strong></div><div class="days-pill">${trip.days} days <span>✳</span></div></div>
         ${busy ? `<div class="availability ${conflicts ? 'has-conflict' : ''}">${conflicts ? `● &nbsp; Plans on ${conflicts} ${conflicts === 1 ? 'day' : 'days'} of this break` : '✳ &nbsp; No calendar conflicts found'}</div>` : ''}
@@ -121,6 +147,22 @@ async function useUrl(value) {
     if (id === requestId) status.textContent = 'Could not load that link. The provider may block browser access; try downloading an .ics file instead.';
   }
 }
+
+COUNTRIES.forEach((country) => {
+  const option = document.createElement('option');
+  option.value = country.code;
+  option.textContent = country.name;
+  countrySelect.append(option);
+});
+countrySelect.value = selectedCountry;
+countrySelect.addEventListener('change', () => {
+  selectedCountry = countrySelect.value;
+  try { localStorage.setItem('long-weekend-country', selectedCountry); } catch {}
+  lastYear = today().getUTCFullYear() - 1;
+  loadMore();
+  loadMore();
+  document.documentElement.dataset.country = selectedCountry;
+});
 
 document.querySelector('#load-more').addEventListener('click', loadMore);
 if ('IntersectionObserver' in window) {

@@ -1,3 +1,5 @@
+import Holidays from 'date-holidays';
+
 const DAY = 86400000;
 
 export function date(year, month, day) {
@@ -8,48 +10,89 @@ export function addDays(value, days) {
   return new Date(value.getTime() + days * DAY);
 }
 
-function firstMonday(year, month) {
-  const first = date(year, month, 1);
-  return addDays(first, (8 - first.getUTCDay()) % 7);
+export const COUNTRIES = [
+  { code: 'AT', name: 'Austria' },
+  { code: 'BE', name: 'Belgium' },
+  { code: 'BG', name: 'Bulgaria' },
+  { code: 'HR', name: 'Croatia' },
+  { code: 'CY', name: 'Cyprus' },
+  { code: 'CZ', name: 'Czechia' },
+  { code: 'DK', name: 'Denmark' },
+  { code: 'EE', name: 'Estonia' },
+  { code: 'FI', name: 'Finland' },
+  { code: 'FR', name: 'France' },
+  { code: 'DE', name: 'Germany' },
+  { code: 'GR', name: 'Greece' },
+  { code: 'HU', name: 'Hungary' },
+  { code: 'IE', name: 'Ireland' },
+  { code: 'IT', name: 'Italy' },
+  { code: 'LV', name: 'Latvia' },
+  { code: 'LT', name: 'Lithuania' },
+  { code: 'LU', name: 'Luxembourg' },
+  { code: 'MT', name: 'Malta' },
+  { code: 'NL', name: 'Netherlands' },
+  { code: 'PL', name: 'Poland' },
+  { code: 'PT', name: 'Portugal' },
+  { code: 'RO', name: 'Romania' },
+  { code: 'SK', name: 'Slovakia' },
+  { code: 'SI', name: 'Slovenia' },
+  { code: 'ES', name: 'Spain' },
+  { code: 'SE', name: 'Sweden' },
+  { code: 'GB', name: 'United Kingdom' },
+  { code: 'US', name: 'United States' },
+  { code: 'CA', name: 'Canada' },
+  { code: 'AU', name: 'Australia' },
+  { code: 'NZ', name: 'New Zealand' },
+];
+
+export function detectCountryCode(options = {}) {
+  const hasExplicitLocale = Object.prototype.hasOwnProperty.call(options, 'language')
+    || Object.prototype.hasOwnProperty.call(options, 'locale')
+    || Object.prototype.hasOwnProperty.call(options, 'languages');
+  const hasExplicitTimeZone = Object.prototype.hasOwnProperty.call(options, 'timeZone');
+  const locale = options.language || options.locale || (typeof navigator !== 'undefined' && !hasExplicitLocale && !hasExplicitTimeZone
+    ? navigator.language || navigator.languages?.[0]
+    : '');
+  const region = /[-_]([A-Z]{2})(?:[-_]|$)/i.exec(String(locale));
+  const code = region?.[1]?.toUpperCase();
+  if (COUNTRIES.some((country) => country.code === code)) return code;
+
+  const timeZone = options.timeZone || (typeof Intl !== 'undefined'
+    ? Intl.DateTimeFormat().resolvedOptions().timeZone
+    : '');
+  const timezoneCountries = {
+    'Europe/Vienna': 'AT', 'Europe/Brussels': 'BE', 'Europe/Sofia': 'BG',
+    'Europe/Zagreb': 'HR', 'Asia/Nicosia': 'CY', 'Europe/Prague': 'CZ',
+    'Europe/Copenhagen': 'DK', 'Europe/Tallinn': 'EE', 'Europe/Helsinki': 'FI',
+    'Europe/Paris': 'FR', 'Europe/Berlin': 'DE', 'Europe/Athens': 'GR',
+    'Europe/Budapest': 'HU', 'Europe/Dublin': 'IE', 'Europe/Rome': 'IT',
+    'Europe/Riga': 'LV', 'Europe/Vilnius': 'LT', 'Europe/Luxembourg': 'LU',
+    'Europe/Malta': 'MT', 'Europe/Amsterdam': 'NL', 'Europe/Warsaw': 'PL',
+    'Europe/Lisbon': 'PT', 'Europe/Bucharest': 'RO', 'Europe/Bratislava': 'SK',
+    'Europe/Ljubljana': 'SI', 'Europe/Madrid': 'ES', 'Europe/Stockholm': 'SE',
+    'Europe/London': 'GB',
+    'America/New_York': 'US', 'America/Chicago': 'US', 'America/Denver': 'US', 'America/Los_Angeles': 'US',
+    'America/Toronto': 'CA', 'America/Vancouver': 'CA',
+    'Australia/Sydney': 'AU', 'Australia/Melbourne': 'AU', 'Australia/Brisbane': 'AU', 'Australia/Perth': 'AU',
+    'Pacific/Auckland': 'NZ',
+  };
+  return timezoneCountries[timeZone] || 'IE';
 }
 
-function observed(value) {
-  const weekday = value.getUTCDay();
-  return addDays(value, weekday === 6 ? 2 : weekday === 0 ? 1 : 0);
-}
-
-function easterMonday(year) {
-  const a = year % 19, b = Math.floor(year / 100), c = year % 100;
-  const d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25);
-  const g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30;
-  const i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7;
-  const m = Math.floor((a + 11 * h + 22 * l) / 451);
-  const month = Math.floor((h + l - 7 * m + 114) / 31);
-  return addDays(date(year, month, ((h + l - 7 * m + 114) % 31) + 1), 1);
-}
-
-export function holidaysForYear(year) {
-  const christmas = date(year, 12, 25);
-  const stephens = date(year, 12, 26);
-  let christmasObserved = observed(christmas);
-  let stephensObserved = observed(stephens);
-  if (christmasObserved.getTime() === stephensObserved.getTime()) {
-    if (christmas.getUTCDay() === 0) christmasObserved = addDays(christmasObserved, 1);
-    else stephensObserved = addDays(stephensObserved, 1);
-  }
-  const februaryFirst = date(year, 2, 1);
-  return [
-    ["New Year's Day", observed(date(year, 1, 1))],
-    ["St Brigid's Day", februaryFirst.getUTCDay() === 5 ? februaryFirst : firstMonday(year, 2)],
-    ["St Patrick's Day", observed(date(year, 3, 17))],
-    ["Easter Monday", easterMonday(year)],
-    ["May Bank Holiday", firstMonday(year, 5)],
-    ["June Bank Holiday", firstMonday(year, 6)],
-    ["August Bank Holiday", firstMonday(year, 8)],
-    ["October Bank Holiday", addDays(date(year, 10, 31), -((date(year, 10, 31).getUTCDay() + 6) % 7))],
-    ["Christmas Day", christmasObserved],
-    ["St Stephen's Day", stephensObserved],
-  ].map(([name, holiday]) => ({ name, holiday })).sort((a, b) => a.holiday - b.holiday);
+export function holidaysForYear(year, countryCode = 'IE') {
+  const code = COUNTRIES.some((country) => country.code === countryCode) ? countryCode : 'IE';
+  const holidays = new Holidays(code);
+  holidays.setLanguages(['en']);
+  return holidays.getHolidays(year)
+    .filter((holiday) => holiday.type === 'public' || holiday.type === 'bank')
+    .map((holiday) => {
+      const [day] = String(holiday.date).split(' ');
+      const [yearPart, monthPart, dayPart] = day.split('-').map(Number);
+      return { name: holiday.name, holiday: date(yearPart, monthPart, dayPart) };
+    })
+    .filter((holiday, index, all) => all.findIndex((item) =>
+      item.name === holiday.name && item.holiday.getTime() === holiday.holiday.getTime()) === index)
+    .sort((a, b) => a.holiday - b.holiday);
 }
 
 export function getBreak(holiday, publicHolidays = [], busy = null, notBefore = null) {
