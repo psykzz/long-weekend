@@ -13,7 +13,7 @@ test('creates a professional manager email with requested leave dates', () => {
   });
   assert.match(message, /^Subject: Leave request for St Patrick's Day/);
   assert.match(message, /Hi \[Manager's Name\]/);
-  assert.match(message, /Monday, 16 March 2026/);
+  assert.match(message, /Monday 16 March 2026/);
   assert.match(message, /4 consecutive days away/);
   assert.match(message, /Kind regards,\n\[Your Name\]$/);
 });
