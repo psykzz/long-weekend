@@ -79,6 +79,15 @@ export function detectCountryCode(options = {}) {
   return timezoneCountries[timeZone] || 'IE';
 }
 
+export function countryCodeFromSearch(search = '') {
+  const value = new URLSearchParams(search).get('country')?.trim();
+  if (!value) return null;
+  const normalized = value.toUpperCase();
+  const country = COUNTRIES.find((item) =>
+    item.code === normalized || item.name.toUpperCase() === normalized);
+  return country?.code || null;
+}
+
 export function holidaysForYear(year, countryCode = 'IE') {
   const code = COUNTRIES.some((country) => country.code === countryCode) ? countryCode : 'IE';
   const holidays = new Holidays(code);
